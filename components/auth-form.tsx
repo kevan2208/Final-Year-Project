@@ -153,7 +153,7 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
                       <input
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
-                        placeholder="Kevan Chinapul"
+                        placeholder="Kevan Apparently"
                         className="auth-input h-12 w-full rounded-xl border border-white/60 bg-white/70 pl-11 pr-4 text-[15px] text-slate-900 outline-none transition-all duration-200 placeholder:text-slate-400 focus:border-indigo-300 focus:bg-white focus:ring-4 focus:ring-indigo-100/50 dark:border-slate-700/60 dark:bg-slate-800/70 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-indigo-500/50 dark:focus:bg-slate-800 dark:focus:ring-indigo-500/10"
                       />
                     </div>
