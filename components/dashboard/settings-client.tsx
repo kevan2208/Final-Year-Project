@@ -54,9 +54,22 @@ export function SettingsClient({ userId, profile, email }: { userId: string; pro
   });
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  const [isDark, setIsDark] = useState(false);
+
   useEffect(() => {
     setDraft(workspace.preferences);
   }, [workspace.preferences]);
+
+  useEffect(() => {
+    setIsDark(document.documentElement.classList.contains("dark"));
+  }, []);
+
+  const toggleDarkMode = () => {
+    const next = !isDark;
+    setIsDark(next);
+    document.documentElement.classList.toggle("dark", next);
+    localStorage.setItem("smartbudget-dark-mode", String(next));
+  };
 
   function handleCSVImport(event: React.ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
@@ -470,7 +483,7 @@ export function SettingsClient({ userId, profile, email }: { userId: string; pro
                       <div className="flex items-center justify-between gap-4 rounded-xl border border-border bg-white/80 p-4 dark:border-slate-600/40 dark:bg-slate-800/60">
                         <div className="flex items-center gap-3">
                           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-50 dark:bg-indigo-950/30">
-                            {draft.darkMode ? <Moon className="h-4 w-4 text-indigo-500" /> : <Sun className="h-4 w-4 text-amber-500" />}
+                            {isDark ? <Moon className="h-4 w-4 text-indigo-500" /> : <Sun className="h-4 w-4 text-amber-500" />}
                           </div>
                           <div>
                             <p className="m-0 text-[14px] font-medium text-slate-900 dark:text-white">Dark mode</p>
@@ -480,15 +493,15 @@ export function SettingsClient({ userId, profile, email }: { userId: string; pro
                         <button
                           type="button"
                           role="switch"
-                          aria-checked={draft.darkMode}
+                          aria-checked={isDark}
                           aria-label="Toggle dark mode"
-                          onClick={() => setDraft((current) => ({ ...current, darkMode: !current.darkMode }))}
+                          onClick={toggleDarkMode}
                           className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition ${
-                            draft.darkMode ? "bg-indigo-600" : "bg-slate-300 dark:bg-slate-600"
+                            isDark ? "bg-indigo-600" : "bg-slate-300 dark:bg-slate-600"
                           }`}
                         >
                           <span className={`inline-block h-5 w-5 rounded-full bg-white shadow-sm transition ${
-                            draft.darkMode ? "translate-x-6" : "translate-x-1"
+                            isDark ? "translate-x-6" : "translate-x-1"
                           }`} />
                         </button>
                       </div>
@@ -800,7 +813,6 @@ export function SettingsClient({ userId, profile, email }: { userId: string; pro
                 >
                   <option value="Fixed">Fixed</option>
                   <option value="Variable">Variable</option>
-                  <option value="Mixed">Mixed</option>
                 </Select>
               </div>
             </div>

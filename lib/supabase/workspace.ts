@@ -295,18 +295,48 @@ export async function saveProfileFields(
   userId: string,
   fields: Partial<Pick<Profile, "full_name" | "university" | "semester_period" | "income_type" | "monthly_income" | "tuition_fees" | "accommodation_cost" | "food_budget" | "transport_budget" | "savings_goal_percent">>
 ) {
-  const response = await client
+  // Build a clean payload with only the provided fields
+  const payload: Record<string, unknown> = {};
+  if (fields.full_name !== undefined) payload.full_name = fields.full_name;
+  if (fields.university !== undefined) payload.university = fields.university;
+  if (fields.semester_period !== undefined) payload.semester_period = fields.semester_period;
+  if (fields.income_type !== undefined) payload.income_type = fields.income_type;
+  if (fields.monthly_income !== undefined) payload.monthly_income = fields.monthly_income;
+  if (fields.tuition_fees !== undefined) payload.tuition_fees = fields.tuition_fees;
+  if (fields.accommodation_cost !== undefined) payload.accommodation_cost = fields.accommodation_cost;
+  if (fields.food_budget !== undefined) payload.food_budget = fields.food_budget;
+  if (fields.transport_budget !== undefined) payload.transport_budget = fields.transport_budget;
+  if (fields.savings_goal_percent !== undefined) payload.savings_goal_percent = fields.savings_goal_percent;
+
+  let response = await client
     .from("profiles")
-    .update(fields)
+    .update(payload)
     .eq("user_id", userId)
     .select("*")
     .single();
+
+  // If income_type column doesn't exist in the database, retry without it
+  if (response.error && payload.income_type !== undefined && response.error.message?.includes("income_type")) {
+    delete payload.income_type;
+    response = await client
+      .from("profiles")
+      .update(payload)
+      .eq("user_id", userId)
+      .select("*")
+      .single();
+  }
 
   if (response.error) {
     throw response.error;
   }
 
-  return normalizeProfile(response.data as Profile);
+  // Preserve the income_type from the input if the column doesn't exist in the response
+  const result = normalizeProfile(response.data as Profile);
+  if (fields.income_type && !response.data.income_type) {
+    result.income_type = fields.income_type;
+  }
+
+  return result;
 }
 
 /* ── Alert persistence ──────────── */

@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, BanknoteArrowDown, BanknoteArrowUp, BarChart3, Bell, Calendar, CheckCircle, CircleAlert, LayoutGrid, ListOrdered, Shield, Sparkles, XCircle } from "lucide-react";
+import { ArrowRight, BanknoteArrowDown, BanknoteArrowUp, BarChart3, Bell, Calendar, CheckCircle, CircleAlert, LayoutGrid, ListOrdered, Shield, Lightbulb, PiggyBank, GraduationCap, XCircle } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { CategoryDonutChart } from "@/components/charts/category-donut-chart";
 import { BudgetComparisonChart } from "@/components/charts/budget-comparison-chart";
@@ -423,7 +423,7 @@ export function DashboardClient({ userId, profile }: { userId: string; profile: 
                   </div>
                   <div className="min-w-0">
                     <div className="mb-1 flex items-center gap-2">
-                      <Sparkles className="h-5 w-5 text-indigo-500" />
+                      <GraduationCap className="h-5 w-5 text-indigo-500" />
                       <h3 className="m-0 text-[16px] font-semibold text-slate-950 dark:text-white">Semester Progress</h3>
                     </div>
                     <p className="mt-1 text-[13px] text-slate-500 dark:text-slate-400">
@@ -513,7 +513,7 @@ export function DashboardClient({ userId, profile }: { userId: string; profile: 
                 label="Savings progress"
                 value={hasGoals ? formatPercent(primaryGoalProgress) : budget.savingsTarget > 0 ? formatPercent(budget.progressPercent) : "No goal set"}
                 hint={hasGoals ? primaryGoal?.title ?? "Primary goal" : "Track one goal"}
-                icon={<Sparkles className="h-5 w-5" />}
+                icon={<PiggyBank className="h-5 w-5" />}
                 tone={hasGoals && primaryGoalProgress >= 60 ? "positive" : "neutral"}
               />
               <SummaryCard

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
-import { ArrowLeft, ArrowRight, CheckCircle2, Eye, EyeOff, Lock, Mail, ShieldCheck, Sparkles, User, GraduationCap } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Eye, EyeOff, Lock, Mail, ShieldCheck, Users, User, GraduationCap } from "lucide-react";
 import { createClient } from "@/lib/supabase/browser";
 import { BrandMark } from "@/components/brand-mark";
 import { DarkModeToggle } from "@/components/dark-mode-toggle";
@@ -281,7 +281,7 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
             Supabase Auth
           </span>
           <span className="flex items-center gap-1.5">
-            <Sparkles className="h-3.5 w-3.5 text-indigo-500" />
+            <Users className="h-3.5 w-3.5 text-indigo-500" />
             Student-focused
           </span>
         </div>

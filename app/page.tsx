@@ -7,7 +7,7 @@ import {
   GraduationCap,
   PiggyBank,
   Shield,
-  Sparkles,
+  SlidersHorizontal,
   TrendingUp,
   Wallet,
   Zap
@@ -45,7 +45,7 @@ export default async function HomePage() {
         <div className="relative z-10 mx-auto max-w-6xl text-center">
           <div className="animate-fade-up">
             <Badge className="mb-6 border border-indigo-200/60 bg-white/80 px-4 py-1.5 text-[13px] shadow-sm backdrop-blur-sm dark:border-indigo-800/60 dark:bg-slate-800/80">
-              <Sparkles className="mr-1.5 h-3.5 w-3.5 text-indigo-500" />
+              <GraduationCap className="mr-1.5 h-3.5 w-3.5 text-indigo-500" />
               Built for university students in Mauritius
             </Badge>
           </div>
@@ -198,7 +198,7 @@ export default async function HomePage() {
               {
                 icon: Bell,
                 title: "Smart Financial Alerts",
-                body: "Get notified when spending nears limits, tuition is due soon, or your budget health changes — FR11 compliant.",
+                body: "Get notified when spending nears limits, tuition is due soon, or your budget health changes.",
                 gradient: "from-rose-500 to-pink-500",
                 bgGlow: "bg-rose-500/10"
               },
@@ -224,7 +224,7 @@ export default async function HomePage() {
                 bgGlow: "bg-violet-500/10"
               },
               {
-                icon: Sparkles,
+                icon: SlidersHorizontal,
                 title: "Context-Aware Modifiers",
                 body: "Budget adjusts automatically based on semester phase, exam periods, tuition deadlines, and income type.",
                 gradient: "from-cyan-500 to-blue-500",
@@ -312,9 +312,9 @@ export default async function HomePage() {
           <div className="stats-banner scroll-reveal overflow-hidden rounded-[32px] border border-white/40 bg-[linear-gradient(135deg,#4f46e5,#6366f1,#818cf8)] p-10 text-white shadow-[0_30px_80px_rgba(79,70,229,0.3)] lg:p-14">
             <div className="grid gap-8 text-center grid-cols-2 md:grid-cols-4">
               {[
-                { value: "7", label: "Database Tables" },
                 { value: "24/7", label: "Real-Time Alerts" },
                 { value: "CSV", label: "Import Support" },
+                { value: "PDF", label: "Export Support" },
                 { value: "3", label: "Currency Options" }
               ].map((stat) => (
                 <div key={stat.label} className="stat-item">

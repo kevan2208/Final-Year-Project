@@ -1,4 +1,3 @@
-import { WalletCards } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export function BrandMark({
@@ -11,7 +10,7 @@ export function BrandMark({
   return (
     <div className={cn("flex items-center gap-3", className)}>
       <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,#4f46e5,#6366f1,#60a5fa)] text-white shadow-[0_18px_36px_rgba(79,70,229,0.28)]">
-        <WalletCards className="h-5 w-5" />
+        <span className="text-[22px] font-bold leading-none">U</span>
       </div>
       <div>
         <div className="text-[18px] font-semibold tracking-[-0.03em] text-slate-950 dark:text-white">SmartBudget-U</div>

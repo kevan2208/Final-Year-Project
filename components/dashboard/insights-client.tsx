@@ -27,7 +27,7 @@ import {
   Lightbulb,
   Scale,
   Shield,
-  Sparkles,
+
   Target,
   Wallet,
   XCircle,
@@ -117,7 +117,7 @@ export function InsightsClient({ userId, profile }: { userId: string; profile: P
                               : "bg-indigo-50 dark:bg-indigo-950/30"
                             }`}>
                               {toneColor === "amber" ? <AlertTriangle className="h-4 w-4 text-amber-500" />
-                              : toneColor === "emerald" ? <Sparkles className="h-4 w-4 text-emerald-500" />
+                              : toneColor === "emerald" ? <Lightbulb className="h-4 w-4 text-emerald-500" />
                               : <Zap className="h-4 w-4 text-indigo-500" />}
                             </div>
                             <h3 className="m-0 text-[15px] font-semibold text-slate-950 dark:text-white">{item.title}</h3>
@@ -135,7 +135,7 @@ export function InsightsClient({ userId, profile }: { userId: string; profile: P
               <Card className="p-6">
                 <div className="flex items-center gap-3">
                   <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-50 dark:bg-emerald-950/30">
-                    <Sparkles className="h-5 w-5 text-emerald-500" />
+                    <Lightbulb className="h-5 w-5 text-emerald-500" />
                   </div>
                   <div>
                     <p className="m-0 text-[16px] font-semibold text-slate-950 dark:text-white">No alerts right now</p>

@@ -30,7 +30,8 @@ INSERT INTO auth.users (
   email, encrypted_password,
   email_confirmed_at, confirmation_sent_at,
   raw_app_meta_data, raw_user_meta_data,
-  created_at, updated_at
+  created_at, updated_at,
+  confirmation_token, recovery_token, email_change_token_new, email_change
 ) VALUES
 -- Anika Patel
 (
@@ -40,7 +41,8 @@ INSERT INTO auth.users (
   NOW(), NOW(),
   '{"provider":"email","providers":["email"]}'::jsonb,
   '{"full_name":"Anika Patel"}'::jsonb,
-  NOW(), NOW()
+  NOW(), NOW(),
+  '', '', '', ''
 ),
 -- Marcus Chen
 (
@@ -50,7 +52,8 @@ INSERT INTO auth.users (
   NOW(), NOW(),
   '{"provider":"email","providers":["email"]}'::jsonb,
   '{"full_name":"Marcus Chen"}'::jsonb,
-  NOW(), NOW()
+  NOW(), NOW(),
+  '', '', '', ''
 ),
 -- Priya Naidoo
 (
@@ -60,7 +63,8 @@ INSERT INTO auth.users (
   NOW(), NOW(),
   '{"provider":"email","providers":["email"]}'::jsonb,
   '{"full_name":"Priya Naidoo"}'::jsonb,
-  NOW(), NOW()
+  NOW(), NOW(),
+  '', '', '', ''
 );
 
 -- Insert identities for Supabase Auth to work

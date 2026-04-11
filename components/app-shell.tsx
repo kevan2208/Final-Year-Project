@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Bell, ChartSpline, CircleDollarSign, Goal, LayoutDashboard, Settings2, ShieldAlert, Sparkles, Wallet } from "lucide-react";
+import { Bell, ChartSpline, CircleDollarSign, Goal, LayoutDashboard, Settings2, ShieldAlert, Lightbulb, Wallet } from "lucide-react";
 import { BrandMark } from "@/components/brand-mark";
 import { DarkModeToggle } from "@/components/dark-mode-toggle";
 import { cn } from "@/lib/utils";
@@ -13,7 +13,7 @@ const primaryNavItems = [
 
 const secondaryNavItems = [
   { href: "/goals", label: "Goals", icon: Goal },
-  { href: "/insights", label: "Insights", icon: Sparkles },
+  { href: "/insights", label: "Insights", icon: Lightbulb },
   { href: "/alerts", label: "Alerts", icon: ShieldAlert },
   { href: "/settings", label: "Settings", icon: Settings2 }
 ];

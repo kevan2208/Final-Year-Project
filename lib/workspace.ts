@@ -89,6 +89,7 @@ export function normalizeProfile(profile: Profile): Profile {
     full_name: profile.full_name ?? "",
     email: profile.email ?? "",
     university: profile.university ?? "",
+    income_type: profile.income_type || "Fixed",
     monthly_income: safeNumber(profile.monthly_income, 0),
     tuition_fees: safeNumber(profile.tuition_fees, 0),
     mandatory_academic_costs: safeNumber(profile.mandatory_academic_costs, 0),

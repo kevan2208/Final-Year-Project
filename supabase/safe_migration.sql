@@ -40,13 +40,25 @@ CREATE TABLE IF NOT EXISTS profiles (
 
 -- Add columns that might be missing from an older profiles table
 DO $$ BEGIN
+  ALTER TABLE profiles ADD COLUMN IF NOT EXISTS full_name TEXT DEFAULT '';
+  ALTER TABLE profiles ADD COLUMN IF NOT EXISTS email TEXT DEFAULT '';
+  ALTER TABLE profiles ADD COLUMN IF NOT EXISTS university TEXT DEFAULT '';
+  ALTER TABLE profiles ADD COLUMN IF NOT EXISTS monthly_income NUMERIC(12, 2) NOT NULL DEFAULT 0;
+  ALTER TABLE profiles ADD COLUMN IF NOT EXISTS income_type TEXT NOT NULL DEFAULT 'Fixed';
+  ALTER TABLE profiles ADD COLUMN IF NOT EXISTS tuition_fees NUMERIC(12, 2) NOT NULL DEFAULT 0;
+  ALTER TABLE profiles ADD COLUMN IF NOT EXISTS mandatory_academic_costs NUMERIC(12, 2) NOT NULL DEFAULT 0;
+  ALTER TABLE profiles ADD COLUMN IF NOT EXISTS living_situation TEXT NOT NULL DEFAULT 'On-campus';
+  ALTER TABLE profiles ADD COLUMN IF NOT EXISTS accommodation_cost NUMERIC(12, 2) NOT NULL DEFAULT 0;
+  ALTER TABLE profiles ADD COLUMN IF NOT EXISTS utilities_budget NUMERIC(12, 2) NOT NULL DEFAULT 0;
+  ALTER TABLE profiles ADD COLUMN IF NOT EXISTS food_budget NUMERIC(12, 2) NOT NULL DEFAULT 0;
+  ALTER TABLE profiles ADD COLUMN IF NOT EXISTS transport_budget NUMERIC(12, 2) NOT NULL DEFAULT 0;
+  ALTER TABLE profiles ADD COLUMN IF NOT EXISTS savings_goal_percent NUMERIC(5, 2) NOT NULL DEFAULT 0;
   ALTER TABLE profiles ADD COLUMN IF NOT EXISTS semester_period TEXT DEFAULT '';
   ALTER TABLE profiles ADD COLUMN IF NOT EXISTS semester_phase TEXT NOT NULL DEFAULT 'Regular weeks';
   ALTER TABLE profiles ADD COLUMN IF NOT EXISTS tuition_due_day INTEGER DEFAULT 1;
   ALTER TABLE profiles ADD COLUMN IF NOT EXISTS semester_start_date DATE;
   ALTER TABLE profiles ADD COLUMN IF NOT EXISTS semester_end_date DATE;
   ALTER TABLE profiles ADD COLUMN IF NOT EXISTS minimum_expected_income NUMERIC(12, 2) DEFAULT 0;
-  ALTER TABLE profiles ADD COLUMN IF NOT EXISTS mandatory_academic_costs NUMERIC(12, 2) NOT NULL DEFAULT 0;
   ALTER TABLE profiles ADD COLUMN IF NOT EXISTS preferred_budget_cycle TEXT DEFAULT 'monthly';
   ALTER TABLE profiles ADD COLUMN IF NOT EXISTS preferred_currency TEXT DEFAULT 'MUR';
   ALTER TABLE profiles ADD COLUMN IF NOT EXISTS reminder_preference TEXT DEFAULT 'weekly';
