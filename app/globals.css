@@ -228,15 +228,20 @@ button {
 }
 
 .floating-card-left {
-  left: -60px;
+  left: 10px;
   top: 35%;
   animation: float-left 6s ease-in-out infinite;
 }
 
 .floating-card-right {
-  right: -60px;
+  right: 10px;
   top: 25%;
   animation: float-right 7s ease-in-out infinite;
+}
+
+@media (min-width: 1280px) {
+  .floating-card-left { left: -60px; }
+  .floating-card-right { right: -60px; }
 }
 
 @keyframes float-left {

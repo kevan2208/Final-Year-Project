@@ -203,9 +203,9 @@ export function DashboardClient({ userId, profile }: { userId: string; profile: 
                 >
                   <div className="flex items-start gap-3">
                     <Bell className="mt-0.5 h-5 w-5 shrink-0" />
-                    <div>
+                    <div className="min-w-0 flex-1">
                       <p className="mb-1 font-semibold">{alert.title}</p>
-                      <p className="m-0 text-[13px] leading-6 opacity-80">{alert.message}</p>
+                      <p className="m-0 text-[13px] leading-6 opacity-80 whitespace-normal break-words">{alert.message}</p>
                     </div>
                   </div>
                 </div>
@@ -225,9 +225,9 @@ export function DashboardClient({ userId, profile }: { userId: string; profile: 
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-start gap-3">
                       <Bell className="mt-0.5 h-5 w-5 shrink-0" />
-                      <div>
+                      <div className="min-w-0 flex-1">
                         <p className="mb-1 font-semibold">{alert.title}</p>
-                        <p className="m-0 text-[13px] leading-6 opacity-80">{alert.message}</p>
+                        <p className="m-0 text-[13px] leading-6 opacity-80 whitespace-normal break-words">{alert.message}</p>
                       </div>
                     </div>
                     <button type="button" onClick={() => dismissAlert(alert.id)} className="shrink-0 text-[13px] font-medium hover:underline" aria-label={`Dismiss alert: ${alert.title}`}>
@@ -271,7 +271,7 @@ export function DashboardClient({ userId, profile }: { userId: string; profile: 
                     <Badge>{effectiveProfile.semester_phase}</Badge>
                   </div>
                   <p className="mb-2 text-[13px] uppercase tracking-[0.1em] text-indigo-500 dark:text-indigo-400">Available this month</p>
-                  <p className="m-0 text-[48px] font-bold tracking-[-0.06em] text-slate-950 dark:text-white lg:text-[56px]">{formatCurrency(totalBalance, currency)}</p>
+                  <p className="m-0 text-[40px] font-bold tracking-[-0.06em] text-slate-950 dark:text-white sm:text-[48px] lg:text-[56px]">{formatCurrency(totalBalance, currency)}</p>
                   <p className="mt-3 max-w-md text-[14px] leading-6 text-slate-500 dark:text-slate-400">
                     {hasTransactions ? "Based on income and spending recorded this month." : "Add income and spending to start tracking this month."}
                   </p>

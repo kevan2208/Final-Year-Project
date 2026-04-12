@@ -329,13 +329,13 @@ export function SettingsClient({ userId, profile, email }: { userId: string; pro
               </div>
 
               {/* Avatar + name header */}
-              <div className="mb-6 flex items-center gap-4 rounded-2xl border border-border bg-white/60 p-5 dark:border-slate-700/50 dark:bg-slate-800/40">
+              <div className="mb-6 flex flex-col sm:flex-row sm:items-center gap-4 rounded-2xl border border-border bg-white/60 p-5 dark:border-slate-700/50 dark:bg-slate-800/40">
                 <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-500 text-[22px] font-bold text-white">
                   {(liveProfile.full_name ?? "U").charAt(0).toUpperCase()}
                 </div>
                 <div>
-                  <p className="m-0 text-[18px] font-bold text-slate-950 dark:text-white">{liveProfile.full_name ?? "Student"}</p>
-                  <p className="mt-0.5 text-[13px] text-slate-500 dark:text-slate-400">{email}</p>
+                  <p className="m-0 text-[18px] font-bold text-slate-950 dark:text-white truncate">{liveProfile.full_name ?? "Student"}</p>
+                  <p className="mt-0.5 text-[13px] text-slate-500 dark:text-slate-400 truncate">{email}</p>
                 </div>
               </div>
 

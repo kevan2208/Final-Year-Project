@@ -2,6 +2,15 @@
 
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
+import {
+  BadgeDollarSign,
+  BookOpen,
+  Calendar,
+  GraduationCap,
+  Home,
+  Lightbulb,
+  Shield,
+} from "lucide-react";
 import { Button, Card, Input, Select } from "@/components/ui";
 import { createClient } from "@/lib/supabase/browser";
 import type { IncomeType, LivingSituation, Profile, SemesterPhase } from "@/lib/types";
@@ -44,6 +53,35 @@ function toInitialValues(profile?: Profile | null): ProfileFormValues {
     semester_end_date: profile?.semester_end_date ?? "",
     minimum_expected_income: profile?.minimum_expected_income?.toString() ?? ""
   };
+}
+
+/* ── Section wrapper — replaces broken fieldset/legend ── */
+function Section({
+  icon: Icon,
+  title,
+  accentClass,
+  bgClass,
+  children,
+}: {
+  icon: typeof BadgeDollarSign;
+  title: string;
+  accentClass: string;
+  bgClass: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className={`rounded-[20px] border border-border ${bgClass} p-6`}>
+      <div className="mb-5 flex items-center gap-2.5">
+        <div className={`flex h-9 w-9 items-center justify-center rounded-xl ${accentClass}`}>
+          <Icon className="h-4.5 w-4.5 text-white" />
+        </div>
+        <h3 className="m-0 text-[15px] font-semibold uppercase tracking-[0.06em] text-slate-700 dark:text-slate-200">
+          {title}
+        </h3>
+      </div>
+      {children}
+    </div>
+  );
 }
 
 export function ProfileForm({ userId, profile }: { userId: string; profile?: Profile | null }) {
@@ -96,18 +134,34 @@ export function ProfileForm({ userId, profile }: { userId: string; profile?: Pro
 
   return (
     <Card className="mx-auto w-full max-w-[760px] px-7 py-8">
-      <h1 className="mb-1 text-[34px] font-semibold tracking-[-0.03em] text-black">Profile Setup</h1>
-      <p className="mb-8 text-[15px] text-muted">
-        Enter your financial context in Mauritian Rupees (MUR). The rule engine allocates funds in this order:
-        academic obligations, essential living expenses, savings, then discretionary spending.
-      </p>
-      <form className="space-y-5" onSubmit={handleSubmit}>
-        {/* --- Section 1: Income --- */}
-        <fieldset className="rounded-[16px] border border-indigo-100 bg-indigo-50/30 p-5">
-          <legend className="px-2 text-[13px] font-semibold uppercase tracking-[0.08em] text-indigo-600">Income</legend>
+      {/* ── Page header ── */}
+      <div className="mb-8">
+        <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-indigo-50 px-3 py-1.5 text-[12px] font-semibold text-indigo-600 dark:bg-indigo-950/40 dark:text-indigo-400">
+          <GraduationCap className="h-3.5 w-3.5" />
+          Financial Onboarding
+        </div>
+        <h1 className="mb-2 text-[32px] font-bold tracking-[-0.04em] text-slate-950 dark:text-white">
+          Profile Setup
+        </h1>
+        <p className="m-0 max-w-xl text-[15px] leading-7 text-slate-500 dark:text-slate-400">
+          Enter your financial context in Mauritian Rupees (MUR). The rule engine allocates funds in this order:
+          academic obligations, essential living expenses, savings, then discretionary spending.
+        </p>
+      </div>
+
+      <form className="space-y-6" onSubmit={handleSubmit}>
+        {/* ── Section 1: Income ── */}
+        <Section
+          icon={BadgeDollarSign}
+          title="Income"
+          accentClass="bg-gradient-to-br from-indigo-600 to-blue-500"
+          bgClass="bg-indigo-50/40 dark:bg-indigo-950/15"
+        >
           <div className="grid gap-5 md:grid-cols-2">
             <div className="space-y-2">
-              <label htmlFor="monthly_income" className="block text-[14px] text-black">Monthly Income (MUR)</label>
+              <label htmlFor="monthly_income" className="block text-[14px] font-medium text-slate-700 dark:text-slate-300">
+                Monthly Income (MUR)
+              </label>
               <Input
                 id="monthly_income"
                 type="number"
@@ -121,7 +175,9 @@ export function ProfileForm({ userId, profile }: { userId: string; profile?: Pro
               />
             </div>
             <div className="space-y-2">
-              <label htmlFor="income_type" className="block text-[14px] text-black">Income Type</label>
+              <label htmlFor="income_type" className="block text-[14px] font-medium text-slate-700 dark:text-slate-300">
+                Income Type
+              </label>
               <Select id="income_type" value={values.income_type} onChange={(event) => updateValue("income_type", event.target.value as IncomeType)} aria-label="Income type">
                 <option>Fixed</option>
                 <option>Variable</option>
@@ -129,7 +185,9 @@ export function ProfileForm({ userId, profile }: { userId: string; profile?: Pro
             </div>
             {values.income_type === "Variable" && (
               <div className="space-y-2 md:col-span-2">
-                <label htmlFor="minimum_expected_income" className="block text-[14px] text-black">Minimum Expected Income (MUR)</label>
+                <label htmlFor="minimum_expected_income" className="block text-[14px] font-medium text-slate-700 dark:text-slate-300">
+                  Minimum Expected Income (MUR)
+                </label>
                 <Input
                   id="minimum_expected_income"
                   type="number"
@@ -140,18 +198,26 @@ export function ProfileForm({ userId, profile }: { userId: string; profile?: Pro
                   placeholder="15000"
                   aria-label="Minimum expected monthly income"
                 />
-                <p className="m-0 text-[12px] text-slate-500">Used to generate alerts when current income significantly exceeds your baseline.</p>
+                <p className="m-0 text-[12px] text-slate-500 dark:text-slate-400">
+                  Used to generate alerts when current income significantly exceeds your baseline.
+                </p>
               </div>
             )}
           </div>
-        </fieldset>
+        </Section>
 
-        {/* --- Section 2: Academic --- */}
-        <fieldset className="rounded-[16px] border border-rose-100 bg-rose-50/30 p-5">
-          <legend className="px-2 text-[13px] font-semibold uppercase tracking-[0.08em] text-rose-600">Academic Costs</legend>
+        {/* ── Section 2: Academic Costs ── */}
+        <Section
+          icon={GraduationCap}
+          title="Academic Costs"
+          accentClass="bg-gradient-to-br from-rose-500 to-pink-500"
+          bgClass="bg-rose-50/40 dark:bg-rose-950/15"
+        >
           <div className="grid gap-5 md:grid-cols-2">
             <div className="space-y-2">
-              <label htmlFor="tuition_fees" className="block text-[14px] text-black">Monthly Tuition Allocation (MUR)</label>
+              <label htmlFor="tuition_fees" className="block text-[14px] font-medium text-slate-700 dark:text-slate-300">
+                Monthly Tuition Allocation (MUR)
+              </label>
               <Input
                 id="tuition_fees"
                 type="number"
@@ -165,7 +231,9 @@ export function ProfileForm({ userId, profile }: { userId: string; profile?: Pro
               />
             </div>
             <div className="space-y-2">
-              <label htmlFor="tuition_due_day" className="block text-[14px] text-black">Tuition Due Day (1–28)</label>
+              <label htmlFor="tuition_due_day" className="block text-[14px] font-medium text-slate-700 dark:text-slate-300">
+                Tuition Due Day (1–28)
+              </label>
               <Input
                 id="tuition_due_day"
                 type="number"
@@ -177,10 +245,14 @@ export function ProfileForm({ userId, profile }: { userId: string; profile?: Pro
                 placeholder="15"
                 aria-label="Day of month when tuition is due"
               />
-              <p className="m-0 text-[12px] text-slate-500">The system locks discretionary spending 7 days before this date.</p>
+              <p className="m-0 text-[12px] text-slate-500 dark:text-slate-400">
+                The system locks discretionary spending 7 days before this date.
+              </p>
             </div>
             <div className="space-y-2 md:col-span-2">
-              <label htmlFor="mandatory_academic_costs" className="block text-[14px] text-black">Mandatory Academic Costs (MUR)</label>
+              <label htmlFor="mandatory_academic_costs" className="block text-[14px] font-medium text-slate-700 dark:text-slate-300">
+                Mandatory Academic Costs (MUR)
+              </label>
               <Input
                 id="mandatory_academic_costs"
                 type="number"
@@ -194,14 +266,20 @@ export function ProfileForm({ userId, profile }: { userId: string; profile?: Pro
               />
             </div>
           </div>
-        </fieldset>
+        </Section>
 
-        {/* --- Section 3: Semester Timeline --- */}
-        <fieldset className="rounded-[16px] border border-amber-100 bg-amber-50/30 p-5">
-          <legend className="px-2 text-[13px] font-semibold uppercase tracking-[0.08em] text-amber-600">Semester Timeline</legend>
+        {/* ── Section 3: Semester Timeline ── */}
+        <Section
+          icon={Calendar}
+          title="Semester Timeline"
+          accentClass="bg-gradient-to-br from-amber-500 to-orange-500"
+          bgClass="bg-amber-50/40 dark:bg-amber-950/15"
+        >
           <div className="grid gap-5 md:grid-cols-2">
             <div className="space-y-2">
-              <label htmlFor="semester_period" className="block text-[14px] text-black">Academic Term</label>
+              <label htmlFor="semester_period" className="block text-[14px] font-medium text-slate-700 dark:text-slate-300">
+                Academic Term
+              </label>
               <Input
                 id="semester_period"
                 type="text"
@@ -213,14 +291,18 @@ export function ProfileForm({ userId, profile }: { userId: string; profile?: Pro
               />
             </div>
             <div className="space-y-2">
-              <label htmlFor="semester_phase" className="block text-[14px] text-black">Semester Phase</label>
+              <label htmlFor="semester_phase" className="block text-[14px] font-medium text-slate-700 dark:text-slate-300">
+                Semester Phase
+              </label>
               <Select id="semester_phase" value={values.semester_phase} onChange={(event) => updateValue("semester_phase", event.target.value as SemesterPhase)} aria-label="Semester phase">
                 <option>Regular weeks</option>
                 <option>Exam period</option>
               </Select>
             </div>
             <div className="space-y-2">
-              <label htmlFor="semester_start_date" className="block text-[14px] text-black">Semester Start Date</label>
+              <label htmlFor="semester_start_date" className="block text-[14px] font-medium text-slate-700 dark:text-slate-300">
+                Semester Start Date
+              </label>
               <Input
                 id="semester_start_date"
                 type="date"
@@ -230,7 +312,9 @@ export function ProfileForm({ userId, profile }: { userId: string; profile?: Pro
               />
             </div>
             <div className="space-y-2">
-              <label htmlFor="semester_end_date" className="block text-[14px] text-black">Semester End Date</label>
+              <label htmlFor="semester_end_date" className="block text-[14px] font-medium text-slate-700 dark:text-slate-300">
+                Semester End Date
+              </label>
               <Input
                 id="semester_end_date"
                 type="date"
@@ -240,14 +324,20 @@ export function ProfileForm({ userId, profile }: { userId: string; profile?: Pro
               />
             </div>
           </div>
-        </fieldset>
+        </Section>
 
-        {/* --- Section 4: Living Expenses --- */}
-        <fieldset className="rounded-[16px] border border-emerald-100 bg-emerald-50/30 p-5">
-          <legend className="px-2 text-[13px] font-semibold uppercase tracking-[0.08em] text-emerald-600">Living Expenses</legend>
+        {/* ── Section 4: Living Expenses ── */}
+        <Section
+          icon={Home}
+          title="Living Expenses"
+          accentClass="bg-gradient-to-br from-emerald-500 to-teal-500"
+          bgClass="bg-emerald-50/40 dark:bg-emerald-950/15"
+        >
           <div className="grid gap-5 md:grid-cols-2">
             <div className="space-y-2">
-              <label htmlFor="living_situation" className="block text-[14px] text-black">Living Situation</label>
+              <label htmlFor="living_situation" className="block text-[14px] font-medium text-slate-700 dark:text-slate-300">
+                Living Situation
+              </label>
               <Select
                 id="living_situation"
                 value={values.living_situation}
@@ -261,7 +351,9 @@ export function ProfileForm({ userId, profile }: { userId: string; profile?: Pro
               </Select>
             </div>
             <div className="space-y-2">
-              <label htmlFor="accommodation_cost" className="block text-[14px] text-black">Accommodation Cost (MUR)</label>
+              <label htmlFor="accommodation_cost" className="block text-[14px] font-medium text-slate-700 dark:text-slate-300">
+                Accommodation Cost (MUR)
+              </label>
               <Input
                 id="accommodation_cost"
                 type="number"
@@ -275,7 +367,9 @@ export function ProfileForm({ userId, profile }: { userId: string; profile?: Pro
               />
             </div>
             <div className="space-y-2">
-              <label htmlFor="utilities_budget" className="block text-[14px] text-black">Utilities Budget (MUR)</label>
+              <label htmlFor="utilities_budget" className="block text-[14px] font-medium text-slate-700 dark:text-slate-300">
+                Utilities Budget (MUR)
+              </label>
               <Input
                 id="utilities_budget"
                 type="number"
@@ -289,7 +383,9 @@ export function ProfileForm({ userId, profile }: { userId: string; profile?: Pro
               />
             </div>
             <div className="space-y-2">
-              <label htmlFor="food_budget" className="block text-[14px] text-black">Food Budget (MUR)</label>
+              <label htmlFor="food_budget" className="block text-[14px] font-medium text-slate-700 dark:text-slate-300">
+                Food Budget (MUR)
+              </label>
               <Input
                 id="food_budget"
                 type="number"
@@ -303,7 +399,9 @@ export function ProfileForm({ userId, profile }: { userId: string; profile?: Pro
               />
             </div>
             <div className="space-y-2">
-              <label htmlFor="transport_budget" className="block text-[14px] text-black">Transport Budget (MUR)</label>
+              <label htmlFor="transport_budget" className="block text-[14px] font-medium text-slate-700 dark:text-slate-300">
+                Transport Budget (MUR)
+              </label>
               <Input
                 id="transport_budget"
                 type="number"
@@ -317,7 +415,9 @@ export function ProfileForm({ userId, profile }: { userId: string; profile?: Pro
               />
             </div>
             <div className="space-y-2">
-              <label htmlFor="savings_goal_percent" className="block text-[14px] text-black">Savings Goal Percentage</label>
+              <label htmlFor="savings_goal_percent" className="block text-[14px] font-medium text-slate-700 dark:text-slate-300">
+                Savings Goal Percentage
+              </label>
               <Input
                 id="savings_goal_percent"
                 type="number"
@@ -332,25 +432,36 @@ export function ProfileForm({ userId, profile }: { userId: string; profile?: Pro
               />
             </div>
           </div>
-        </fieldset>
+        </Section>
 
-        <div className="rounded-[6px] border border-[#ead2cf] bg-[#fbefee] px-4 py-4 text-[14px] leading-6 text-black">
-          Rule engine order:
-          <br />
-          1. Academic obligations (tuition + mandatory costs)
-          <br />
-          2. Essential living expenses (rent, food, transport, utilities)
-          <br />
-          3. Savings allocation (goal percentage)
-          <br />
-          4. Discretionary spending from remaining balance only
-          <br />
-          <span className="mt-2 block text-[12px] text-slate-600">
-            ⚠ Pre-tuition lockdown activates 7 days before your tuition due date, reducing discretionary spend by 20%.
-          </span>
+        {/* ── Rule Engine Info ── */}
+        <div className="rounded-[20px] border border-indigo-200/50 bg-indigo-50/50 p-5 dark:border-indigo-800/30 dark:bg-indigo-950/20">
+          <div className="mb-3 flex items-center gap-2">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-blue-500">
+              <Shield className="h-4 w-4 text-white" />
+            </div>
+            <p className="m-0 text-[14px] font-semibold text-slate-800 dark:text-slate-200">Rule engine order</p>
+          </div>
+          <ol className="m-0 list-inside list-decimal space-y-1.5 pl-1 text-[14px] leading-6 text-slate-600 dark:text-slate-400">
+            <li>Academic obligations (tuition + mandatory costs)</li>
+            <li>Essential living expenses (rent, food, transport, utilities)</li>
+            <li>Savings allocation (goal percentage)</li>
+            <li>Discretionary spending from remaining balance only</li>
+          </ol>
+          <div className="mt-4 flex items-start gap-2 rounded-xl bg-amber-50/80 px-3.5 py-2.5 dark:bg-amber-950/20">
+            <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
+            <p className="m-0 text-[13px] leading-5 text-amber-700 dark:text-amber-400">
+              Pre-tuition lockdown activates 7 days before your tuition due date, reducing discretionary spend by 20%.
+            </p>
+          </div>
         </div>
 
-        {error ? <p className="m-0 text-[14px] text-[#b42318]">{error}</p> : null}
+        {error ? (
+          <div className="rounded-xl border border-rose-200/60 bg-rose-50/80 px-4 py-3 text-[14px] text-rose-700 dark:border-rose-800/40 dark:bg-rose-950/30 dark:text-rose-300" role="alert">
+            {error}
+          </div>
+        ) : null}
+
         <Button type="submit" disabled={loading} className="w-full md:w-[220px]">
           {loading ? "Saving..." : "Generate Budget"}
         </Button>

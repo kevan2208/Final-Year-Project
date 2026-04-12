@@ -97,8 +97,8 @@ export function AppShell({
                   <ChartSpline className="h-4 w-4" />
                   SmartBudget-U
                 </div>
-                <h1 className="m-0 text-[32px] font-semibold tracking-[-0.04em] text-slate-950 dark:text-white">{title}</h1>
-                <p className="mt-2 max-w-2xl text-[15px] leading-6 text-slate-600 dark:text-slate-400">{subtitle}</p>
+                <h1 className="m-0 text-[28px] font-bold tracking-[-0.04em] text-slate-950 dark:text-white lg:text-[32px]">{title}</h1>
+                <p className="mt-2 text-[14px] leading-relaxed text-slate-600 dark:text-slate-400 lg:text-[15px] lg:leading-6">{subtitle}</p>
               </div>
               <div className="flex items-center gap-3">
                 <DarkModeToggle />
@@ -106,8 +106,8 @@ export function AppShell({
               </div>
             </div>
           </header>
-          <div className="border-b border-border px-5 py-3 lg:hidden">
-            <nav className="flex gap-2 overflow-x-auto" aria-label="Mobile navigation">
+          <div className="sticky top-0 z-20 border-b border-border bg-white/80 px-5 py-3 backdrop-blur-md lg:hidden dark:bg-slate-900/80">
+            <nav className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:display-none" aria-label="Mobile navigation">
               {navItems.map((item) => {
                 const Icon = item.icon;
                 const active = currentPath === item.href;

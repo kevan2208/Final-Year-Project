@@ -116,7 +116,7 @@ export function TransactionModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center px-4 py-6"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-label={initialTransaction ? "Edit transaction" : values.type === "income" ? "Add income" : "Add expense"}
@@ -125,7 +125,7 @@ export function TransactionModal({
       <div className="absolute inset-0 bg-slate-950/45 backdrop-blur-sm" onClick={onClose} aria-hidden="true" />
 
       {/* Modal */}
-      <div className="relative w-full max-w-3xl animate-[fadeInScale_0.2s_ease-out] overflow-hidden rounded-[28px] border border-white/50 bg-white/95 shadow-[0_40px_80px_rgba(15,23,42,0.2)] backdrop-blur-xl dark:border-slate-700/50 dark:bg-slate-900/95 dark:shadow-[0_40px_80px_rgba(0,0,0,0.4)]">
+      <div className="relative w-full max-w-3xl animate-[fadeInScale_0.2s_ease-out] rounded-[28px] border border-white/50 bg-white/95 shadow-[0_40px_80px_rgba(15,23,42,0.2)] backdrop-blur-xl dark:border-slate-700/50 dark:bg-slate-900/95 dark:shadow-[0_40px_80px_rgba(0,0,0,0.4)] md:overflow-hidden">
         <div className="grid md:grid-cols-2">
           {/* ── Left panel — context ── */}
           <div className="relative overflow-hidden bg-[linear-gradient(135deg,#eef2ff,#f8fbff)] p-7 dark:bg-[linear-gradient(135deg,rgba(99,102,241,0.08),rgba(30,41,59,0.95))]">
